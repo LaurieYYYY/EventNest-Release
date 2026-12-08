@@ -1,0 +1,42 @@
+@font-face {
+  font-family: Inter;
+  src: url("/assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --color-primary: #A65B52;
+  --color-primary-hover: #8F4941;
+  --color-primary-light: #F5EAE6;
+  --color-background: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F3ECE5;
+  --color-text: #34302E;
+  --color-text-secondary: #766E68;
+  --color-border: #E7DFD8;
+  --color-control-border: #958781;
+  --color-accent: #4E6255;
+  --color-accent-light: #EDF1EC;
+  --color-neutral-light: #F0EDEA;
+  --color-error: #8D2926;
+
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 3px 14px rgba(52, 48, 46, .05);
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --content-max-width: 1160px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --transition-quick: 160ms ease;
+}

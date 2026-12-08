@@ -1,0 +1,33 @@
+.DS_Store
+.idea/
+node_modules/
+.env
+.env.*
+!.env.example
+/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+coverage/
+*.log
+/.worktrees/
+
+# Course originals contain student IDs and are kept in the main local directory.
+/outline/
+/EventNest_Implementation_Plan.md
+
+# Local collaboration instructions, document drafts and archived versions.
+/AGENTS.md
+/EventNest_Public_Repo_Documentation_Updates/
+/legacy/
+/docs/EventNest_EN09_Codex_Handoff.md
+/docs/EventNest_Final_Cloud_E2E_Test_Protocol.md
+/docs/evidence/final-cloud/
+
+# Separate course deliverables and their working assets.
+/EventNest_Final_Report/
+/docs/evidence/final-delivery/
+/docs/evidence/final-report-figures/

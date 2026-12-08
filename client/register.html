@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create an account | EventNest</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/js/auth-form.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><span class="calendar-icon"></span></span>
+          EventNest
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/">Explore</a>
+          <div class="auth-actions" data-auth-actions>
+            <div data-auth-guest>
+              <a href="/login.html">Sign in</a>
+              <a href="/register.html" aria-current="page">Register</a>
+            </div>
+            <div data-auth-signed-in hidden>
+              <a href="/bookmarks.html">My Bookmarks</a>
+              <a href="/my-events.html">My Events</a>
+              <a href="/profile.html">Profile</a>
+              <span data-auth-user></span>
+              <button class="button button-secondary" type="button">Sign out</button>
+            </div>
+            <p class="message" data-auth-nav-status role="status"></p>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="container auth-page">
+      <section class="card auth-card" aria-labelledby="auth-heading">
+        <h1 id="auth-heading">Create an account</h1>
+        <form class="auth-form" data-auth-form="register" method="post" novalidate>
+          <div class="form-field">
+            <label for="username">Username</label>
+            <input id="username" class="form-control" name="username" type="text" autocomplete="username" aria-describedby="username-error" required>
+            <p id="username-error" class="field-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" class="form-control" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+            <p id="email-error" class="field-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" class="form-control" name="password" type="password" autocomplete="new-password" aria-describedby="password-help password-error" required>
+            <p id="password-help" class="field-help">Use at least 8 characters.</p>
+            <p id="password-error" class="field-error" hidden></p>
+          </div>
+          <p class="message" data-auth-status role="status"></p>
+          <button class="button button-primary" type="submit" disabled>Create account</button>
+        </form>
+        <noscript><p class="message error">Enable JavaScript to create an account.</p></noscript>
+        <p class="auth-switch">Already have an account? <a href="/login.html" data-auth-switch>Sign in</a></p>
+      </section>
+    </main>
+  </body>
+</html>

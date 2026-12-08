@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Event | EventNest</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/js/event-form.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><span class="calendar-icon"></span></span>
+          EventNest
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/">Explore</a>
+          <div class="auth-actions" data-auth-actions>
+            <div data-auth-guest>
+              <a href="/login.html">Sign in</a>
+              <a href="/register.html">Register</a>
+            </div>
+            <div data-auth-signed-in hidden>
+              <a href="/bookmarks.html">My Bookmarks</a>
+              <a href="/my-events.html">My Events</a>
+              <a href="/profile.html">Profile</a>
+              <span data-auth-user></span>
+              <button class="button button-secondary" type="button">Sign out</button>
+            </div>
+            <p class="message" data-auth-nav-status role="status"></p>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="container manage-events event-editor">
+      <a class="back-link" href="/my-events.html">← My Events</a>
+      <header class="manage-header">
+        <h1 data-editor-heading>Create Event</h1>
+      </header>
+      <p class="message" data-event-status role="status">Loading event form…</p>
+      <noscript><p class="message error">Enable JavaScript to manage your events.</p></noscript>
+      <form class="editor-form" data-event-form method="post" novalidate hidden>
+        <section class="card editor-section" aria-labelledby="event-information">
+          <h2 id="event-information">Event information</h2>
+          <div class="form-field">
+            <label for="title">Title</label>
+            <input class="form-control" id="title" name="title" type="text" aria-describedby="title-error" required>
+            <p id="title-error" class="field-error" hidden></p>
+          </div>
+          <div class="editor-grid">
+            <div class="form-field">
+              <label for="category">Category</label>
+              <div class="select-input">
+                <select class="form-control" id="category" name="category" aria-describedby="category-error" required>
+                  <option value="">Choose a category</option>
+                  <option>Academic</option>
+                  <option>Career</option>
+                  <option>Workshop</option>
+                  <option>Club</option>
+                  <option>Sports</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <p id="category-error" class="field-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="organizer_name">Organizer</label>
+              <input class="form-control" id="organizer_name" name="organizer_name" type="text" aria-describedby="organizer_name-error" required>
+              <p id="organizer_name-error" class="field-error" hidden></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="5" aria-describedby="description-error" required></textarea>
+            <p id="description-error" class="field-error" hidden></p>
+          </div>
+        </section>
+
+        <section class="card editor-section" aria-labelledby="event-cover-heading">
+          <h2 id="event-cover-heading">Cover image <span class="field-help">(optional)</span></h2>
+          <div data-current-cover hidden>
+            <p class="field-help">Current cover</p>
+            <div data-current-cover-image></div>
+          </div>
+          <div class="form-field">
+            <label for="cover-source">Cover source</label>
+            <div class="select-input">
+              <select class="form-control" id="cover-source">
+                <option value="keep" hidden disabled>Keep current cover</option>
+                <option value="none" selected>No cover</option>
+                <option value="upload">Upload image</option>
+                <option value="url">Use image URL</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field" data-cover-field="upload" hidden>
+            <label for="cover">Image file</label>
+            <input class="form-control" id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-help cover-error" disabled>
+            <p id="cover-help" class="field-help">JPEG, PNG or WebP, up to 2 MiB.</p>
+            <p id="cover-error" class="field-error" hidden></p>
+            <div class="event-cover editor-cover-preview" data-cover-preview hidden><img alt="Selected cover preview"></div>
+          </div>
+          <div class="form-field" data-cover-field="url" hidden>
+            <label for="cover_image_url">HTTPS image URL</label>
+            <input class="form-control" id="cover_image_url" name="cover_image_url" type="url" placeholder="https://" aria-describedby="cover_image_url-error" disabled>
+            <p id="cover_image_url-error" class="field-error" hidden></p>
+          </div>
+        </section>
+
+        <section class="card editor-section" aria-labelledby="event-schedule">
+          <h2 id="event-schedule">Time and location</h2>
+          <p id="event-time-zone" class="field-help">Times use your device’s local time zone.</p>
+          <div class="editor-grid">
+            <div class="form-field">
+              <label for="start_at">Starts</label>
+              <input class="form-control" id="start_at" name="start_at" type="datetime-local" aria-describedby="event-time-zone start_at-error" required>
+              <p id="start_at-error" class="field-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="end_at">Ends</label>
+              <input class="form-control" id="end_at" name="end_at" type="datetime-local" aria-describedby="event-time-zone end_at-error" required>
+              <p id="end_at-error" class="field-error" hidden></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="location">Location</label>
+            <input class="form-control" id="location" name="location" type="text" aria-describedby="location-error" required>
+            <p id="location-error" class="field-error" hidden></p>
+          </div>
+        </section>
+
+        <section class="card editor-section" aria-labelledby="event-participation">
+          <h2 id="event-participation">How to join</h2>
+          <div class="form-field">
+            <label for="join_method">Participation method</label>
+            <div class="select-input">
+              <select class="form-control" id="join_method" name="join_method" aria-describedby="join_method-error" required>
+                <option value="walk_in">Walk-in</option>
+                <option value="external_link">External registration</option>
+                <option value="email">Email the organizer</option>
+                <option value="first_come_first_served">First come, first served</option>
+              </select>
+            </div>
+            <p id="join_method-error" class="field-error" hidden></p>
+          </div>
+          <div class="form-field" data-join-field="external_link" hidden>
+            <label for="join_url">Registration URL</label>
+            <input class="form-control" id="join_url" name="join_url" type="url" placeholder="https://" aria-describedby="join_url-error" disabled>
+            <p id="join_url-error" class="field-error" hidden></p>
+          </div>
+          <div class="form-field" data-join-field="email" hidden>
+            <label for="join_email">Organizer email</label>
+            <input class="form-control" id="join_email" name="join_email" type="email" aria-describedby="join_email-error" disabled>
+            <p id="join_email-error" class="field-error" hidden></p>
+          </div>
+          <div class="form-field" data-join-field="first_come_first_served" hidden>
+            <label for="capacity">Capacity <span class="field-help">(optional)</span></label>
+            <input class="form-control" id="capacity" name="capacity" type="number" min="1" step="1" aria-describedby="capacity-error" disabled>
+            <p id="capacity-error" class="field-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="join_notes">Participation notes <span class="field-help">(optional)</span></label>
+            <textarea class="form-control" id="join_notes" name="join_notes" rows="3" aria-describedby="join_notes-error"></textarea>
+            <p id="join_notes-error" class="field-error" hidden></p>
+          </div>
+        </section>
+
+        <p class="message" data-form-status role="status"></p>
+        <a class="back-link" data-saved-event-link hidden>View saved event</a>
+        <div class="event-actions">
+          <button class="button button-primary" type="submit">Create Event</button>
+          <a class="button button-secondary" href="/my-events.html">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

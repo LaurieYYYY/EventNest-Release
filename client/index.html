@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explore campus events | EventNest</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/js/session-nav.js"></script>
+    <script type="module" src="/js/explore.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><span class="calendar-icon"></span></span>
+          EventNest
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/" aria-current="page">Explore</a>
+          <div class="auth-actions" data-auth-actions>
+            <div data-auth-guest>
+              <a href="/login.html">Sign in</a>
+              <a href="/register.html">Register</a>
+            </div>
+            <div data-auth-signed-in hidden>
+              <a href="/bookmarks.html">My Bookmarks</a>
+              <a href="/my-events.html">My Events</a>
+              <a href="/profile.html">Profile</a>
+              <span data-auth-user></span>
+              <button class="button button-secondary" type="button">Sign out</button>
+            </div>
+            <p class="message" data-auth-nav-status role="status"></p>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="container explore">
+      <div class="page-intro">
+        <h1>Discover what's happening.</h1>
+        <p>Find your next experience on campus.</p>
+        <p id="account-notice" class="message success" role="status" hidden>Your account has been deleted.</p>
+      </div>
+      <form id="event-filters" class="filters card" role="search" aria-label="Find campus events" action="/">
+        <div class="form-field">
+          <label for="keyword">Search events</label>
+          <div class="search-input">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="keyword" class="form-control" type="search" name="q" placeholder="Title, location or organizer">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="status">Status</label>
+          <div class="select-input">
+            <select id="status" class="form-control" name="status">
+              <option value="">All statuses</option>
+              <option>Upcoming</option>
+              <option>Ongoing</option>
+              <option>Ended</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="category-filter">
+          <legend>Category</legend>
+          <div class="filter-chips">
+            <label class="filter-chip"><input type="radio" name="category" value="" checked><span>All categories</span></label>
+            <label class="filter-chip"><input type="radio" name="category" value="Academic"><span>Academic</span></label>
+            <label class="filter-chip"><input type="radio" name="category" value="Career"><span>Career</span></label>
+            <label class="filter-chip"><input type="radio" name="category" value="Workshop"><span>Workshop</span></label>
+            <label class="filter-chip"><input type="radio" name="category" value="Club"><span>Club</span></label>
+            <label class="filter-chip"><input type="radio" name="category" value="Sports"><span>Sports</span></label>
+            <label class="filter-chip"><input type="radio" name="category" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <button class="button button-primary" type="submit">Search</button>
+      </form>
+      <noscript><p>Enable JavaScript to browse campus events.</p></noscript>
+      <section class="results" aria-label="Search results">
+        <div class="results-meta">
+          <p id="event-message" class="message" role="status">Loading events…</p>
+          <a id="clear-filters" href="/" hidden>Clear filters</a>
+        </div>
+        <div id="event-list" class="event-grid" aria-busy="true"></div>
+        <nav id="pagination" class="pagination" aria-label="Event results pages" hidden></nav>
+      </section>
+    </main>
+  </body>
+</html>

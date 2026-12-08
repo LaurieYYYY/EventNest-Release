@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Bookmarks | EventNest</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/js/bookmarks.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><span class="calendar-icon"></span></span>
+          EventNest
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/">Explore</a>
+          <div class="auth-actions" data-auth-actions>
+            <div data-auth-guest>
+              <a href="/login.html">Sign in</a>
+              <a href="/register.html">Register</a>
+            </div>
+            <div data-auth-signed-in hidden>
+              <a href="/bookmarks.html" aria-current="page">My Bookmarks</a>
+              <a href="/my-events.html">My Events</a>
+              <a href="/profile.html">Profile</a>
+              <span data-auth-user></span>
+              <button class="button button-secondary" type="button">Sign out</button>
+            </div>
+            <p class="message" data-auth-nav-status role="status"></p>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="container manage-events">
+      <header class="manage-header">
+        <h1 id="bookmarks-title" tabindex="-1">My Bookmarks</h1>
+      </header>
+      <p class="message" data-bookmark-status role="status">Loading your bookmarks…</p>
+      <noscript><p class="message error">Enable JavaScript to manage your bookmarks.</p></noscript>
+      <ul class="event-grid bookmarks-grid" data-bookmark-list aria-label="Your bookmarks" aria-busy="true"></ul>
+    </main>
+  </body>
+</html>
