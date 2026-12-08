@@ -56,26 +56,26 @@ const entries = [
   [
     "showcase-culture",
     "International Cultural Festival",
-    "https://images.unsplash.com/photo-1533174072545-7a2bca8d7c4e?auto=format&fit=crop&w=1000&q=80",
+    null,
     "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80"
   ],
   [
     "showcase-culture",
     "Language Exchange Café",
     "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
-    "https://images.unsplash.com/photo-1533174072545-7a2bca8d7c4e?auto=format&fit=crop&w=1000&q=80"
+    null
   ],
   [
     "showcase-volunteer",
     "Community Care Day",
-    "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80",
-    "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80"
+    null,
+    null
   ],
   [
     "showcase-volunteer",
     "Charity Book Donation Drive",
-    "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80",
-    "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80"
+    null,
+    null
   ],
   [
     "showcase-green",
@@ -104,14 +104,14 @@ const entries = [
   [
     "showcase-business",
     "Campus Entrepreneurship Challenge",
-    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80",
+    null,
     "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80"
   ],
   [
     "showcase-business",
     "Business Case Competition",
     "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80",
-    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80"
+    null
   ],
   [
     "showcase-food",
@@ -150,6 +150,18 @@ const entries = [
     "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1000&q=80"
   ]
 ];
+const retiredCoverPaths = new Set([
+  '/photo-1533174072545-7a2bca8d7c4e',
+  '/photo-1559027615-cd4628902d4a',
+  '/photo-1507842217343-583bb7270b66',
+  '/photo-1552664730-d307ca884978',
+]);
+
+function isRetiredCover(value) {
+  const url = URL.parse(value);
+  return url?.origin === 'https://images.unsplash.com' && retiredCoverPaths.has(url.pathname);
+}
+
 const disclaimer = 'Disclaimer: This is a fictional demo event created for the EventNest course project. It is not a real event and is not affiliated with the named university or venue.';
 const path = databasePath();
 if (path === ':memory:' || !existsSync(path)) throw new Error(`Existing database required: ${path}`);
@@ -182,6 +194,11 @@ try {
   const snapshots=entries.map(read);
   const plans=await Promise.all(entries.map(async ([username,title,original,alternate],i)=>{
     const event=snapshots[i], current=event.cover_image_url;
+    // Clear retired Showcase URLs before the custom-cover check. A blank cover
+    // in an affected entry is intentional and should survive a rerun.
+    if (isRetiredCover(current) || (!current && (original === null || alternate === null))) {
+      return {event,cover:null,warning:false};
+    }
     if(current && current!==original && current!==alternate) {
       console.warn(`Custom cover preserved (not checked): ${title}`);
       return {event,cover:current,warning:true};
